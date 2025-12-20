@@ -1,0 +1,50 @@
+{
+  "statneSviatky": {
+    "01/01": "A Szlovák Köztársaság megalakulásának napja",
+    "06/01": "Az Úr kinyilatkoztatása (Három királyok)",
+    "03/04": "Nagy péntek",
+    "06/04": "Húsvét hétfő",
+    "01/05": "A munka ünnepe",
+    "08/05": "A fasizmus felett aratott győzelem napja",
+    "05/07": "Szent Cirill és Metód ünnepe",
+    "29/08": "A Szlovák Nemzeti Felkelés évfordulója",
+    "15/09": "Hét Fájdalmas Szűz Mária",
+    "01/11": "Mindenszentek napja",
+    "24/12": "Karácsony napja",
+    "25/12": "Az első karácsonyi ünnep",
+    "26/12": "A második karácsonyi ünnep"
+  },
+  "medzDni": {
+    "08/03": "Nemzetközi nőnap",
+    "10/05": "Anyák napja",
+    "01/06": "Nemzetközi gyermeknap",
+    "21/06": "Apák napja",
+    "27/07": "Szülők napja",
+    "19/11": "Nemzetközi férfinap"
+  },
+  "slnovraty": {
+    "30/01": "Félévi bizonyítványok kiosztása",
+    "20/03": "Az első tavaszi nap",
+    "29/03": "Óraátállítás (2:00-3:00)",
+    "02/04": "Nagycsütörtök",
+    "04/04": "Fehér szombat",
+    "05/04": "Húsvét vasárnap",
+    "21/06": "A nyár első napja",
+    "30/06": "A tanév vége",
+    "01/09": "Iskolai év kezdete",
+    "23/09": "Az első őszi nap",
+    "25/10": "Óraátállítás (3:00-2:00)",
+    "02/11": "Halottak napja",
+    "21/12": "A tél első napja"
+  },
+  "prazdniny": {
+    "01/01-07/01": "Karácsonyi szünet",
+    "02/03-06/03": "Tavaszi szünet (KE, PO)",
+    "16/02-20/02": "Tavaszi szünet (BA, NR, TN)",
+    "23/03-27/03": "Tavaszi szünet (BB, ZA, TN)",
+    "02/04-07/04": "Húsvéti szünet",
+    "01/07-31/08": "Nyári szünet",
+    "30/10-31/10": "Őszi szünet",
+    "23/12-31/12": "Karácsonyi szünet"
+  }
+}
