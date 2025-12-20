@@ -1,18 +1,11 @@
 import { ref } from 'vue'
 import SunCalc from 'suncalc'
 import moonPhases from './moonPhases/phases.json'
-import { split } from 'lodash'
+import namedays from './meniny.json'
+import info from './data.json'
 
 const year = 2026
-// hu-HU pre madarsky a prazdne "" pre slovensky jazyk
-var lang = ''
-
-const namedays = (await import(`./meniny${lang.slice(3, 5)}.json`)).default
-const info = (await import(`./data${lang.slice(3, 5)}.json`)).default
-
-if (!lang) {
-  lang = 'sk-SK'
-}
+var lang = 'SK-sk'
 
 //Zisti rok, ak sa meni v jednom v tyzdni daj do formatu 24/2025
 const getYearNumber = (date) => {
