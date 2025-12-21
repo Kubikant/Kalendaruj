@@ -5,7 +5,7 @@ import namedays from './meniny.json'
 import info from './data.json'
 
 const year = 2026
-var lang = 'SK-sk'
+var lang = 'sk-SK'
 
 //Zisti rok, ak sa meni v jednom v tyzdni daj do formatu 24/2025
 const getYearNumber = (date) => {
