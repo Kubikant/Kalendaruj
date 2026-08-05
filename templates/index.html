@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="static/favicon.png" />
+  <link rel="stylesheet" href="static/style.css" />
+  <title>Kalendaruj</title>
+</head>
+<body>
+  <div class="head">
+    <h1>KALENDÁR {{ year }}!</h1>
+    <input type="file" id="json-input" accept=".json" class="file-input" />
+    <input type="file" id="image-input" accept="image/*" multiple class="file-input" />
+    <div class="buttons">
+      <div class="button-row">
+        <label for="json-input" class="button">Vybrať JSON</label>
+        <button id="reset-json" class="button">Resetovať JSON</button>
+        <label for="image-input" class="button">Vybrať Obrázky</label>
+        <button id="print" class="button">Tlačiť</button>
+      </div>
+    </div>
+    <div class="editor">
+      <textarea id="json-editor" rows="10" cols="50" class="json-editor"></textarea>
+    </div>
+  </div>
+
+  <main class="kalendar">
+    {% for sheet in sheets %}
+    <div class="sheet">
+      {% for page in [sheet.left, sheet.right] %}
+      {% if page is none %}
+      <div class="strana uvodna" style="order:0">{{ year }}</div>
+      {% else %}
+      <div class="strana" style="order:{{ page.page }}">
+        <div class="fotka" data-week="{{ page.page }}">
+          <img src="static/default.jpeg" alt="fotka" />
+          <input type="file" class="fotka-input" accept="image/*" style="display:none" />
+          <button class="reset-button" style="display:none">X</button>
+        </div>
+
+        <div class="tyzden_info">
+          <div class="mesiacARok">{{ page.days[0].month }} {{ page.days[0].yearLabel }}</div>
+          <div class="cisloTyzdna">{{ page.days[0].week }}. týždeň</div>
+        </div>
+
+        {% for day in page.days %}
+        <div class="den{% if day.isWeekend %} vikend{% endif %}" data-date="{{ '%02d' % day.dayOfMonth }}/{{ day.isoDate[5:7] }}">
+          <div class="datum"{% if day.statneSviatky %} style="background-color:#e21414"{% endif %}>{{ day.dayOfMonth }}</div>
+          <div class="info">
+            <div class="menoDna">{{ day.dayName }}</div>
+            <div class="meniny">{{ day.nameDay }}</div>
+            <div class="denVRoku">{{ day.dayNumber }}</div>
+            <div class="fazyMesiaca">{{ day.moonPhase }}</div>
+            <div class="slnko">{{ day.sun }}</div>
+            <div class="prazdniny">{{ day.holidays }}</div>
+            <div class="naseSviatky">
+              <div class="statneSviatky">{{ day.statneSviatky }}</div>
+              <div class="vyrociaSvadby" data-field="vyrociaSvadby"></div>
+              <div class="umrtia" data-field="umrtia"></div>
+              <div class="narodeninyMeniny" data-field="narodeninyMeniny"></div>
+              <div class="medzDni">{{ day.medzDni }}</div>
+              <div class="slnovraty">{{ day.slnovraty }}</div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+
+        <div class="poznamky"><img src="static/pero.svg" alt="pero" /></div>
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </main>
+
+  <script src="static/app.js"></script>
+</body>
+</html>
