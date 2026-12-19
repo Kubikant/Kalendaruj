@@ -78,7 +78,7 @@ document.getElementById('image-input').addEventListener('change', (event) => {
     const slot = document.querySelector(`.fotka[data-week="${week}"]`)
     if (!slot) continue
     const reader = new FileReader()
-    reader.onload = (e) => setPhoto(slot, e.target.result)
+    reader.onload = (e) => setPhoto(slot, e.target.result, file)
     reader.readAsDataURL(file)
   }
   if (invalid.length > 0) {
@@ -87,9 +87,30 @@ document.getElementById('image-input').addEventListener('change', (event) => {
   event.target.value = ''
 })
 
-function setPhoto(slot, src) {
+async function setPhoto(slot, src, file = null) {
   slot.querySelector('img').src = src
   slot.querySelector('.reset-button').style.display = src === 'static/default.jpeg' ? 'none' : 'flex'
+  const dateEl = slot.querySelector('.fotka-datum')
+  dateEl.textContent = ''
+
+  if (!file) return
+  const exif = await exifr.parse(file, {
+    pick: ['DateTimeOriginal', 'CreateDate', 'DateCreated'],
+    xmp: true
+  }).catch(() => null)
+
+  const raw = exif?.DateTimeOriginal || exif?.CreateDate || exif?.DateCreated
+  const d = raw instanceof Date ? raw : raw ? new Date(raw) : null
+
+  if (d && !isNaN(d) && slot.querySelector('img').getAttribute('src') === src) {
+    dateEl.textContent = d.toLocaleString('sk-SK', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    })
+  }
 }
 
 document.querySelectorAll('.fotka').forEach((slot) => {
@@ -102,7 +123,7 @@ document.querySelectorAll('.fotka').forEach((slot) => {
     const file = input.files[0]
     if (!file) return
     const reader = new FileReader()
-    reader.onload = (e) => setPhoto(slot, e.target.result)
+    reader.onload = (e) => setPhoto(slot, e.target.result, file)
     reader.readAsDataURL(file)
   })
   resetButton.addEventListener('click', (e) => {

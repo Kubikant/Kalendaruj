@@ -1,11 +1,11 @@
 {
   "statneSviatky": {
-    "01/01": "Deň vzniku Slovenkej republiky",
+    "01/01": "Deň vzniku Slovenskej republiky",
     "06/01": "Zjavenie Pána (Traja králi)",
-    "03/04": "Veľký piatok",
-    "06/04": "Veľkonočný pondelok",
+    "26/03": "Veľký piatok",
+    "29/03": "Veľkonočný pondelok",
     "01/05": "Sviatok práce",
-    "08/05": "Deň víťažstva nad fašizmom",
+    "08/05": "Deň víťazstva nad fašizmom",
     "05/07": "Sviatok svätého Cyrila a Metoda",
     "29/08": "Výročie SNP",
     "15/09": "Sedembolestná Panna Mária",
@@ -17,36 +17,35 @@
   "medzDni": {
     "08/03": "Medzinárodný deň žien",
     "28/03": "Deň učiteľov",
-    "10/05": "Deň matiek",
+    "09/05": "Deň matiek",
     "01/06": "Medzinárodný deň detí",
-    "21/06": "Deň otcov",
-    "27/07": "Deň rodičov",
+    "20/06": "Deň otcov",
+    "25/07": "Deň rodičov",
     "19/11": "Medzinárodný deň mužov"
   },
   "slnovraty": {
-    "30/01": "Odovzdávanie polročných vysvedčení",
+    "29/01": "Odovzdávanie polročných vysvedčení",
     "20/03": "Prvý jarný deň",
-    "29/03": "Zmena času (2:00-3:00)",
-    "02/04": "Zelený štvrtok",
-    "04/04": "Biela sobota",
-    "05/04": "Veľkonočná nedeľa",
+    "25/03": "Zelený štvrtok",
+    "27/03": "Biela sobota",
+    "28/03": "Veľkonočná nedeľa  |  Zmena času (2:00-3:00)",
     "21/06": "Prvý letný deň",
     "30/06": "Koniec školského roka",
     "01/09": "Začiatok školského roka",
     "23/09": "Prvý jesenný deň",
-    "25/10": "Zmena času (3:00-2:00)",
+    "31/10": "Zmena času (3:00-2:00)",
     "02/11": "Pamiatka zosnulých",
-    "21/12": "Prvý zimný deň"
+    "22/12": "Prvý zimný deň"
   },
   "prazdniny": {
     "01/01-07/01": "Vianočné prázdniny",
-    "02/02-02/02": "Polročné prázdniny",
-    "02/03-06/03": "Jarné prázdniny (KE, PO)",
-    "16/02-20/02": "Jarné prázdniny (BA, NR, TN)",
-    "23/03-27/03": "Jarné prázdniny (BB, ZA, TN)",
-    "02/04-07/04": "Veľkonočné prázdniny",
+    "01/02-01/02": "Polročné prázdniny",
+    "22/02-26/02": "Jarné prázdniny (KE, PO)",
+    "01/03-05/03": "Jarné prázdniny (BA, NR, TT)",
+    "15/02-19/02": "Jarné prázdniny (BB, ZA, TN)",
+    "25/03-30/03": "Veľkonočné prázdniny",
     "01/07-31/08": "Letné prázdniny",
-    "30/10-31/10": "Jesenné prázdniny",
+    "29/10-30/10": "Jesenné prázdniny",
     "23/12-31/12": "Vianočné prázdniny"
   }
 }

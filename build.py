@@ -8,7 +8,8 @@ from astral import Observer
 from astral.sun import sun
 from jinja2 import Environment, FileSystemLoader
 
-YEAR = 2026
+YEAR = 2027
+LANGUAGE = "HU"  # "SK" or "HU"
 LATITUDE = 49.2231
 LONGITUDE = 18.7394
 TIMEZONE = ZoneInfo("Europe/Bratislava")
@@ -28,14 +29,37 @@ MONTHS_SK = [
     "November",
     "December",
 ]
+
+WEEKDAYS_HU = ["Hétfő", "Kedd", "Szerda", "Csütörtök", "Péntek", "Szombat", "Vasárnap"]
+MONTHS_HU = [
+    "Január",
+    "Február",
+    "Március",
+    "Április",
+    "Május",
+    "Június",
+    "Július",
+    "Augusztus",
+    "Szeptember",
+    "Október",
+    "November",
+    "December",
+]
+
+WEEKDAYS = WEEKDAYS_HU if LANGUAGE == "HU" else WEEKDAYS_SK
+MONTHS = MONTHS_HU if LANGUAGE == "HU" else MONTHS_SK
+
 MOON_EMOJI = {0: "🌑", 1: "🌓", 2: "🌕", 3: "🌗"}
 
 ROOT = Path(__file__).parent
 DATA = ROOT / "data"
 DIST = ROOT / "dist"
 
-events = json.loads((DATA / "events.json").read_text(encoding="utf-8"))
-namedays = json.loads((DATA / "namedays.json").read_text(encoding="utf-8"))
+events_file = "eventsHU.json" if LANGUAGE == "HU" else "eventsSK.json"
+namedays_file = "namedaysHU.json" if LANGUAGE == "HU" else "namedaysSK.json"
+
+events = json.loads((DATA / events_file).read_text(encoding="utf-8"))
+namedays = json.loads((DATA / namedays_file).read_text(encoding="utf-8"))
 moon_phases = json.loads((DATA / "moon_phases.json").read_text(encoding="utf-8"))
 observer = Observer(latitude=LATITUDE, longitude=LONGITUDE)
 
@@ -61,7 +85,7 @@ def year_label(d):
 
 def month_label(d):
     monday, sunday = week_monday(d), week_sunday(d)
-    first, last = MONTHS_SK[monday.month - 1], MONTHS_SK[sunday.month - 1]
+    first, last = MONTHS[monday.month - 1], MONTHS[sunday.month - 1]
     return first if first == last else f"{first[:3]}/{last}"
 
 
@@ -101,7 +125,7 @@ def build_day(d):
         "dayOfMonth": d.day,
         "yearLabel": year_label(d),
         "dayNumber": d.timetuple().tm_yday,
-        "dayName": WEEKDAYS_SK[d.weekday()],
+        "dayName": WEEKDAYS[d.weekday()],
         "month": month_label(d),
         "week": d.isocalendar().week,
         "sun": sun_times(d),
