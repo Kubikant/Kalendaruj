@@ -394,6 +394,9 @@ h1 {
   .strana {
     overflow: hidden;
   }
+  .reset-button {
+    display: none !important;
+  }
 }
 
 @media screen and (max-width: 700px) {

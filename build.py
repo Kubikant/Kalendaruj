@@ -9,7 +9,6 @@ from astral.sun import sun
 from jinja2 import Environment, FileSystemLoader
 
 YEAR = 2027
-LANGUAGE = "HU"  # "SK" or "HU"
 LATITUDE = 49.2231
 LONGITUDE = 18.7394
 TIMEZONE = ZoneInfo("Europe/Bratislava")
@@ -46,20 +45,12 @@ MONTHS_HU = [
     "December",
 ]
 
-WEEKDAYS = WEEKDAYS_HU if LANGUAGE == "HU" else WEEKDAYS_SK
-MONTHS = MONTHS_HU if LANGUAGE == "HU" else MONTHS_SK
-
 MOON_EMOJI = {0: "🌑", 1: "🌓", 2: "🌕", 3: "🌗"}
 
 ROOT = Path(__file__).parent
 DATA = ROOT / "data"
 DIST = ROOT / "dist"
 
-events_file = "eventsHU.json" if LANGUAGE == "HU" else "eventsSK.json"
-namedays_file = "namedaysHU.json" if LANGUAGE == "HU" else "namedaysSK.json"
-
-events = json.loads((DATA / events_file).read_text(encoding="utf-8"))
-namedays = json.loads((DATA / namedays_file).read_text(encoding="utf-8"))
 moon_phases = json.loads((DATA / "moon_phases.json").read_text(encoding="utf-8"))
 observer = Observer(latitude=LATITUDE, longitude=LONGITUDE)
 
@@ -83,9 +74,9 @@ def year_label(d):
     return f"{str(monday.year)[2:]}/{sunday.year}"
 
 
-def month_label(d):
+def month_label(d, months):
     monday, sunday = week_monday(d), week_sunday(d)
-    first, last = MONTHS[monday.month - 1], MONTHS[sunday.month - 1]
+    first, last = months[monday.month - 1], months[sunday.month - 1]
     return first if first == last else f"{first[:3]}/{last}"
 
 
@@ -111,27 +102,27 @@ def in_range(d, range_key):
     return parse(start) <= probe <= parse(end)
 
 
-def holidays(d):
+def holidays(d, events):
     for range_key, label in events["prazdniny"].items():
         if in_range(d, range_key):
             return label
     return ""
 
 
-def build_day(d):
+def build_day(d, weekdays, months, events, namedays):
     key = day_key(d)
     return {
         "isoDate": d.isoformat(),
         "dayOfMonth": d.day,
         "yearLabel": year_label(d),
         "dayNumber": d.timetuple().tm_yday,
-        "dayName": WEEKDAYS[d.weekday()],
-        "month": month_label(d),
+        "dayName": weekdays[d.weekday()],
+        "month": month_label(d, months),
         "week": d.isocalendar().week,
         "sun": sun_times(d),
         "moonPhase": moon_phase(d),
         "nameDay": namedays.get(key, ""),
-        "holidays": holidays(d),
+        "holidays": holidays(d, events),
         "statneSviatky": events["statneSviatky"].get(key, ""),
         "medzDni": events["medzDni"].get(key, ""),
         "slnovraty": events["slnovraty"].get(key, ""),
@@ -139,14 +130,14 @@ def build_day(d):
     }
 
 
-def build_weeks():
+def build_weeks(weekdays, months, events, namedays):
     first_day = week_monday(date(YEAR, 1, 1)) - timedelta(days=7)
     last_day = week_sunday(date(YEAR, 12, 31)) + timedelta(days=7)
 
     all_days = []
     d = first_day
     while d <= last_day:
-        all_days.append(build_day(d))
+        all_days.append(build_day(d, weekdays, months, events, namedays))
         d += timedelta(days=1)
 
     weeks = []
@@ -155,22 +146,41 @@ def build_weeks():
     return weeks
 
 
-def build_sheets():
-    pages = [None] + build_weeks()
+def build_sheets(weekdays, months, events, namedays):
+    pages = [None] + build_weeks(weekdays, months, events, namedays)
     half = len(pages) // 2
     return [{"left": pages[i], "right": pages[i + half]} for i in range(half)]
 
 
-def render():
-    sheets = build_sheets()
+def render(language, output_dir):
+    suffix = language.upper()
+    weekdays = WEEKDAYS_HU if suffix == "HU" else WEEKDAYS_SK
+    months = MONTHS_HU if suffix == "HU" else MONTHS_SK
+    events = json.loads((DATA / f"events{suffix}.json").read_text(encoding="utf-8"))
+    namedays = json.loads((DATA / f"namedays{suffix}.json").read_text(encoding="utf-8"))
+
+    sheets = build_sheets(weekdays, months, events, namedays)
     env = Environment(loader=FileSystemLoader(ROOT / "templates"))
     template = env.get_template("index.html")
-    html = template.render(year=YEAR, sheets=sheets)
+    html = template.render(
+        year=YEAR,
+        sheets=sheets,
+        lang=suffix.lower(),
+        base_href="" if output_dir == DIST else "../",
+    )
 
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "index.html").write_text(html, encoding="utf-8")
+
+
+def build():
     if DIST.exists():
         shutil.rmtree(DIST)
     DIST.mkdir()
-    (DIST / "index.html").write_text(html, encoding="utf-8")
+
+    render("SK", DIST)
+    render("SK", DIST / "sk")
+    render("HU", DIST / "hu")
 
     shutil.copytree(ROOT / "static", DIST / "static")
     cname = ROOT / "CNAME"
@@ -179,5 +189,5 @@ def render():
 
 
 if __name__ == "__main__":
-    render()
-    print(f"Built {DIST / 'index.html'}")
+    build()
+    print(f"Built {DIST / 'index.html'}, {DIST / 'sk' / 'index.html'} and {DIST / 'hu' / 'index.html'}")
